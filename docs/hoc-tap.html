@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Tương thích ngược: tự chuyển link cũ dạng /#slug sang Clean URL (/slug) */
+    (function () {
+      var h = '';
+      try { h = decodeURIComponent((location.hash || '').slice(1)).trim(); } catch (e) { return; }
+      if (!h) return;
+      var low = h.replace(/\.html$/i, '').replace(/^\/+/, '');
+      if (/^(sgk|tv)-/i.test(low)) return;
+      var alias = { 'tro-choi': 'tu-duy', 'tro-choi-tu-duy': 'tu-duy', 'trang-chu': '' };
+      var dich = Object.prototype.hasOwnProperty.call(alias, low) ? alias[low] : low;
+      if (dich !== '' && !/^[a-z0-9-]+$/i.test(dich)) return;
+      var target = (dich ? 'index.html' + dich : 'index.html') + (location.search || '');
+      if (location.pathname !== (dich ? 'index.html' + dich : 'index.html')) window.location.replace(target);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Học tập – Toán 1–5, Tiếng Anh &amp; Luyện nghe | Góc Học Tập</title>
+  <meta name="description" content="Ôn Toán lớp 1–5 bám sát SGK, học Tiếng Anh Global Success, hơn 5.500 bài luyện nghe, Pre A1 Starters và luyện giao tiếp tiếng Anh cho bé.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1668e3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Góc Học Tập">
+  <meta property="og:title" content="Học tập – Toán 1–5, Tiếng Anh &amp; Luyện nghe | Góc Học Tập">
+  <meta property="og:description" content="Ôn Toán lớp 1–5 bám sát SGK, học Tiếng Anh Global Success, hơn 5.500 bài luyện nghe, Pre A1 Starters và luyện giao tiếp tiếng Anh cho bé.">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese"
+    rel="stylesheet">
+
+  <!-- Mô-đun trò chơi dùng chung với mục /game của trang gia phả -->
+  <link rel="stylesheet" href="game-chung__v-154.css">
+  <!-- Giao diện mới của trang chủ, Học tập, Trò chơi tư duy, Thư viện sách -->
+  <link rel="stylesheet" href="giao-dien-2__v-50.css">
+  <link rel="stylesheet" href="tim-kiem__v-1.css">
+  <link rel="stylesheet" href="tai-khoan-hs__v-3.css">
+  <script src="tai-khoan-hs__v-5.js"></script>
+  <script src="giao-dien-2__v-65.js"></script>
+  <script src="tim-kiem__v-2.js" defer></script>
+  <script src="game-chung__v-294.js"></script>
+
+  <!--
+  TRANG GÓC ÔN TẬP
+  Chỉ có trò chơi và học tập, không có phần quản trị.
+  Cấp passcode, gia hạn, cấu hình bài kiểm tra đều làm ở trang gia phả
+  (mục /update). Hai trang dùng chung máy chủ Apps Script nên tài khoản
+  học sinh và lịch sử học là một.
+-->
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0
+    }
+
+    body {
+      background: var(--kem);
+      color: var(--chu);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-weight: 400;
+      overflow: hidden
+    }
+
+    button {
+      font-family: inherit
+    }
+
+    /* Một màn cố định chiếm trọn khung nhìn, cuộn bên trong như trang gia phả.
+   Giao diện trang nằm hết trong game-chung.css. */
+    #game {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: #eaf5ff
+    }
+
+    /* Khung chơi tràn hết màn, chừa phần tai thỏ trên điện thoại */
+    #game .khung-game {
+      top: env(safe-area-inset-top, 0px)
+    }
+  </style>
+  <link rel="stylesheet" href="hieu-ung-game__v-113.css">
+
+  <!-- SEO tự động: deploy_firebase.py chèn lúc triển khai, tệp gốc không có khối này -->
+  <link rel="canonical" href="hoc-tap.html">
+  <meta property="og:url" content="hoc-tap.html">
+  <meta property="og:image" content="https://gochoctap.vn/og-gochoctap.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Học tập – Toán 1–5, Tiếng Anh &amp; Luyện nghe | Góc Học Tập">
+  <meta name="twitter:description" content="Ôn Toán lớp 1–5 bám sát SGK, học Tiếng Anh Global Success, hơn 5.500 bài luyện nghe, Pre A1 Starters và luyện giao tiếp tiếng Anh cho bé.">
+  <meta name="twitter:image" content="https://gochoctap.vn/og-gochoctap.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Học tập – Toán Lớp 1–5, Tiếng Anh & Luyện nghe", "description": "Ôn Toán lớp 1–5 bám sát SGK, học Tiếng Anh Global Success, hơn 5.500 bài luyện nghe, Pre A1 Starters và luyện giao tiếp tiếng Anh cho bé.", "url": "hoc-tap.html", "inLanguage": "vi-VN", "isPartOf": {"@type": "WebSite", "url": "index.html", "name": "Góc Học Tập"}}</script>
+  <script>if (location.hostname === 'gocontap.web.app') location.replace('https://gochoctap.vn' + location.pathname + location.search + location.hash);</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5622059209104319" crossorigin="anonymous"></script>
+<script src="thong-ke__v-2.js" data-site="gocontap" defer></script>
+</head>
+
+<body>
+  <main id="game">
+<div style="max-width:880px;margin:0 auto;padding:28px 18px 40px;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1d2b45;line-height:1.6">
+<p style="margin:0 0 8px"><a href="index.html">← Về trang chủ Góc Học Tập</a></p>
+<h1 style="font-size:28px;margin:0 0 8px">Học tập – Toán Lớp 1–5, Tiếng Anh &amp; Luyện nghe</h1>
+<p style="margin:0 0 18px">Ôn Toán lớp 1–5 bám sát SGK, học Tiếng Anh Global Success, hơn 5.500 bài luyện nghe, Pre A1 Starters và luyện giao tiếp tiếng Anh cho bé.</p>
+<ul style="margin:0;padding-left:20px">
+<li><a href="toan-lop-1.html">Học Toán lớp 1</a> – Đếm, so sánh, cộng trừ, hình khối, đo độ dài và xem giờ. Theo sách giáo khoa mới.</li>
+<li><a href="toan-lop-2.html">Học Toán lớp 2</a> – Phép cộng trừ có nhớ, bảng nhân chia 2 và 5, khối trụ khối cầu, đo lường và thời gian. 14 chủ đề 75 bài theo SGK mới.</li>
+<li><a href="toan-lop-3.html">Học Toán lớp 3</a> – Bảng nhân chia 6 đến 9, số đến 100 000, chu vi diện tích, tiền Việt Nam, chữ số La Mã. 16 chủ đề 81 bài theo SGK mới.</li>
+<li><a href="toan-lop-4.html">Học Toán lớp 4</a> – Số có nhiều chữ số, phân số, hình bình hành, hình thoi, góc nhọn, góc tù, biểu đồ cột. 13 chủ đề 73 bài theo SGK mới.</li>
+<li><a href="toan-lop-5.html">Học Toán lớp 5</a> – Số thập phân, tỉ số phần trăm, hình hộp chữ nhật, hình lập phương, toán chuyển động đều v-s-t. 12 chủ đề 75 bài theo SGK mới.</li>
+<li><a href="tieng-viet-lop-1.html">Học Tiếng Việt lớp 1</a> – Âm vần, tập đọc, đọc hiểu, chính tả &amp; luyện nói theo SGK Tiếng Việt 1 Kết nối tri thức.</li>
+<li><a href="tieng-viet-lop-2.html">Học Tiếng Việt lớp 2</a> – Bài đọc, nghe viết chính tả, luyện từ – câu và viết đoạn văn theo SGK Tiếng Việt 2 Kết nối tri thức.</li>
+<li><a href="tieng-viet-lop-3.html">Học Tiếng Việt lớp 3</a> – Đọc hiểu, biện pháp so sánh, các kiểu câu và viết đoạn văn theo SGK Tiếng Việt 3 Kết nối tri thức.</li>
+<li><a href="tieng-viet-lop-4.html">Học Tiếng Việt lớp 4</a> – Danh từ, động từ, tính từ, nhân hoá, trạng ngữ và tập làm văn theo SGK Tiếng Việt 4 Kết nối tri thức.</li>
+<li><a href="tieng-viet-lop-5.html">Học Tiếng Việt lớp 5</a> – Câu ghép, liên kết câu, điệp từ điệp ngữ và bài văn tả người, phong cảnh SGK Kết nối tri thức.</li>
+<li><a href="tieng-anh-lop-1.html">Học Tiếng Anh lớp 1</a> – 16 Unit theo sách Global Success: xem video từng bài, luyện nghe, làm bài tập SGK và chấm sao.</li>
+<li><a href="tieng-anh-lop-2.html">Học Tiếng Anh lớp 2</a> – 16 Unit &amp; 4 Review theo sách Global Success: xem video từng bài, luyện nghe, làm bài tập SGK và chấm sao.</li>
+<li><a href="tieng-anh-lop-3.html">Học Tiếng Anh lớp 3</a> – Starter, 20 Unit &amp; 4 Review theo sách Global Success: xem video từng bài, luyện từ vựng, mẫu câu, làm bài tập SGK và chấm sao.</li>
+<li><a href="tieng-anh-lop-4.html">Học Tiếng Anh lớp 4</a> – Starter, 20 Unit &amp; 4 Review theo sách Global Success: xem video từng bài, luyện từ vựng, mẫu câu, làm bài tập SGK và chấm sao.</li>
+<li><a href="tieng-anh-lop-5.html">Học Tiếng Anh lớp 5</a> – Starter, 20 Unit &amp; 4 Review theo sách Global Success: xem video từng bài, luyện từ vựng, mẫu câu, làm bài tập SGK và chấm sao.</li>
+<li><a href="tieng-anh-nghe.html">Luyện nghe Tiếng Anh</a> – 21 bộ giáo trình, truyện đọc phân cấp &amp; hội thoại tiếng Anh chuẩn quốc tế. Hơn 2.700 bài nghe chất lượng cao cho thiếu nhi.</li>
+<li><a href="tieng-anh-pre-a1.html">Tiếng Anh PRE A1</a> – Chương trình luyện nghe Tiếng Anh PRE A1: 12 tháng (Tháng 1 – 12), gần 2.900 bài nghe, truyện đọc phân cấp &amp; video trực quan sinh động.</li>
+<li><a href="luyen-giao-tiep-tieng-anh.html">Luyện giao tiếp tiếng Anh</a> – Luyện phản xạ tiếng Anh qua 1.000 bài tập và tình huống thực tế.</li>
+</ul>
+<p style="margin:24px 0 0;padding-top:14px;border-top:1px solid #d7e9ff;font-size:14px"><a href="hoc-tap.html">Học tập</a> · <a href="tu-duy.html">Trò chơi tư duy</a> · <a href="de-thi.html">Đề kiểm tra</a> · <a href="timo.html">Luyện thi TIMO lớp 1</a> · <a href="ikmc.html">Luyện thi Kangaroo IKMC</a> · <a href="ikmc-1-2.html">Kangaroo lớp 1–2</a> · <a href="ikmc-3-4.html">Kangaroo lớp 3–4</a> · <a href="ikmc-5-6.html">Kangaroo lớp 5–6</a> · <a href="huong-dan.html">Hướng dẫn ôn tập</a></p>
+</div>
+</main>
+
+  <script>
+    'use strict';
+    const TEN_TRANG = 'Góc Học Tập';
+    const TIEU_DE_GOC = 'Góc Học Tập – Toán, Tiếng Việt, Tiếng Anh lớp 1–5';
+
+    GameChung.dung(document.getElementById('game'), {
+      tieuDe: 'Góc ôn tập',
+      moTa: 'Vừa chơi vừa học cho các con. Chọn một trò để bắt đầu.',
+      tenTrang: TEN_TRANG,
+      tieuDeGoc: TIEU_DE_GOC,
+      lienHe: { ten: 'Mr Hiền', so: '0941835567', zalo: '0941835567', email: 'kt.hienit@gmail.com' },
+      /* Trang con và từng trò có đường dẫn riêng (#hoc-tap, #toan-lop-1) để gửi
+         thẳng cho phụ huynh, và nút quay lại của điện thoại dùng được */
+      lichSu: true,
+      cleanUrl: true,
+      /* Mã trang: mục nào trong DS_MUC (game-chung.js) ghi anTren: 'gochoctap' thì không hiện ở đây */
+      maTrang: 'gochoctap',
+      /* Giao diện mới (giao-dien-2.js, giao-dien-2.css) */
+      gd2: true
+    });
+  </script>
+<script src="hieu-ung-game__v-113.js"></script>
+</body>
+
+</html>
